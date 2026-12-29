@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méw Counter Maker</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="mew.png" width="59" height="60" alt="">
+    <h1>Méw Counter Maker</h1>
+  </header>
+
+  <section>
+    <p class="label">Drag to move, scroll to zoom</p>
+    <canvas id="open" tabindex="0" role="img" aria-label="Opened counter. Arrow keys move the picture, plus and minus zoom."></canvas>
+  </section>
+
+  <section>
+    <p class="label">Folded (the game squashes it)</p>
+    <canvas id="folded" role="img" aria-label="Folded counter"></canvas>
+
+    <div class="row">
+      <label for="darkness">Darkness</label>
+      <input id="darkness" type="range" min="0" max="80" value="30">
+      <output id="darknessText">30%</output>
+    </div>
+    <div id="video" hidden>
+      <div class="row">
+        <label for="start">Start</label>
+        <input id="start" type="range" min="0" step="0.1" value="0">
+        <output id="startText"></output>
+      </div>
+      <div class="row">
+        <label for="length">Length</label>
+        <input id="length" type="range" step="0.1" value="5">
+        <output id="lengthText"></output>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="pick" type="button">Open</button>
+      <button id="make" type="button" disabled>Make Mod</button>
+    </div>
+    <input id="file" type="file" accept="image/*,video/*,.mp4,.mov,.m4v,.webm,.mkv" aria-label="Picture or video" hidden>
+    <p id="status" role="status"></p>
+  </section>
+
+  <footer>Mew sprite by 111Ventus (MoeMMO 1.3)</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* Catppuccin Mocha */
+:root {
+  --base: #1e1e2e;
+  --mantle: #181825;
+  --surface0: #313244;
+  --surface1: #45475a;
+  --text: #cdd6f4;
+  --subtext: #a6adc8;
+  --pink: #f5c2e7;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--text);
+  font: 15px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  width: min(720px, 100% - 40px);
+  margin: 0 auto;
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 20px 32px;
+}
+
+header, footer { grid-column: 1 / -1; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header img { image-rendering: pixelated; }
+
+h1 {
+  margin: 0;
+  color: var(--pink);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.label { margin: 0 0 6px; color: var(--subtext); }
+
+canvas { display: block; width: 100%; }
+#open { aspect-ratio: 1; border-radius: 7%; }
+#open.loaded { cursor: move; touch-action: none; }
+#folded { aspect-ratio: 200 / 52; margin-bottom: 20px; }
+
+.row {
+  display: grid;
+  grid-template-columns: 70px 1fr 54px;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+.row label { color: var(--subtext); }
+.row output { text-align: right; font-variant-numeric: tabular-nums; }
+
+input[type=range] { width: 100%; margin: 0; accent-color: var(--pink); }
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+button {
+  min-height: 42px;
+  border: 1px solid var(--surface1);
+  border-radius: 6px;
+  background: var(--surface0);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: var(--surface1); }
+#make:enabled { background: var(--pink); border-color: var(--pink); color: var(--mantle); }
+#make:enabled:hover { background: #f9d9ef; }
+button:disabled { color: var(--subtext); cursor: default; background: var(--surface0); }
+
+:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+#status { margin: 12px 0 0; min-height: 42px; overflow-wrap: anywhere; }
+
+footer { color: var(--subtext); font-size: 13px; }
+
+body.drop #open { outline: 2px dashed var(--pink); outline-offset: 2px; }
